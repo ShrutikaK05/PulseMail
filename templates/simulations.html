@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block title %}Email Simulations | PulseMail{% endblock %}
+{% block breadcrumb %}Email Simulations{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">EMAIL DELIVERY LAB</div>
+        <h1>Email Simulations ✉</h1>
+        <p>Simulate email delivery and monitor delivery reliability.</p>
+    </div>
+    <button class="btn" onclick="loadSimulations()">↻ Refresh</button>
+</div>
+
+<div class="hero-card">
+    <h2>Test. Monitor. Improve.</h2>
+    <p>Run email delivery simulations, analyze delivery outcomes and maintain a history of your email tests.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">✉</div>
+        <div class="stat-label">Total Simulations</div>
+        <div class="stat-value" id="totalSimulations">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">✓</div>
+        <div class="stat-label">Delivered</div>
+        <div class="stat-value" id="deliveredEmails">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-red">⚠</div>
+        <div class="stat-label">Failed</div>
+        <div class="stat-value" id="failedEmails">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">%</div>
+        <div class="stat-label">Delivery Success Rate</div>
+        <div class="stat-value" id="successRate">--</div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Run Email Simulation</h3>
+                <p>Enter recipient details to start a delivery test.</p>
+            </div>
+            <span class="badge badge-purple">Simulation Lab</span>
+        </div>
+
+        <form id="simulationForm" class="form-grid">
+
+            <div class="form-group">
+                <label for="recipient">Recipient Email</label>
+                <input
+                    type="email"
+                    id="recipient"
+                    placeholder="example@email.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Email Subject</label>
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Enter email subject"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn" id="simulateButton">
+                ➤ Run Delivery Simulation
+            </button>
+
+            <p id="simulationMessage" style="font-size:13px;"></p>
+
+        </form>
+
+        <p style="font-size:11px;color:#968da8;margin-top:15px;">
+            Note: This feature simulates delivery outcomes. It does not send real emails.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Delivery Performance</h3>
+                <p>Successful versus failed simulations.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="deliveryChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3>Simulation History</h3>
+            <p>Review previously executed email simulations.</p>
+        </div>
+        <span class="badge badge-purple">Delivery Records</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Recipient</th>
+                    <th>Subject</th>
+                    <th>Delivery Status</th>
+                    <th>Delay</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody id="simulationsTable">
+                <tr><td colspan="5">Loading simulation history...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulations.js') }}"></script>
+{% endblock %}

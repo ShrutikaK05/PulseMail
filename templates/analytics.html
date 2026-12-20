@@ -1,0 +1,212 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics & Reports | PulseMail{% endblock %}
+{% block breadcrumb %}Analytics & Reports{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">PERFORMANCE INTELLIGENCE</div>
+        <h1>Analytics & Reports 📊</h1>
+        <p>Understand service reliability, incident trends and email delivery performance.</p>
+    </div>
+
+    <button class="btn" onclick="loadAnalytics()">↻ Refresh Reports</button>
+</div>
+
+<div class="hero-card">
+    <h2>Insights that keep your email services reliable.</h2>
+    <p>Monitor system performance through service health indicators, incident statistics, delivery results and response-time trends.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">◎</div>
+        <div class="stat-label">Total Services</div>
+        <div class="stat-value" id="analyticsServices">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">✓</div>
+        <div class="stat-label">Operational Services</div>
+        <div class="stat-value" id="analyticsOperational">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-red">⚠</div>
+        <div class="stat-label">Open Incidents</div>
+        <div class="stat-value" id="analyticsIncidents">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">✉</div>
+        <div class="stat-label">Email Success Rate</div>
+        <div class="stat-value" id="analyticsEmailRate">--</div>
+    </div>
+
+</div>
+
+<!-- MONITORING PERFORMANCE INSIGHTS -->
+<div class="section-heading" style="margin:30px 0 16px;">
+    <div>
+        <div class="eyebrow">MONITORING INTELLIGENCE</div>
+        <h2 style="margin:5px 0;">Monitoring Performance Insights</h2>
+        <p style="color:#C4BDDF;font-size:13px;">
+            Real-time statistics calculated from recorded service health checks.
+        </p>
+    </div>
+    <span class="badge badge-purple">Live Metrics</span>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">◷</div>
+        <div class="stat-label">Average Response Time</div>
+        <div class="stat-value" id="averageResponseTime">--</div>
+        <p style="font-size:11px;color:#C4BDDF;">Milliseconds (ms)</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">⚡</div>
+        <div class="stat-label">Fastest Response Time</div>
+        <div class="stat-value" id="fastestResponseTime">--</div>
+        <p style="font-size:11px;color:#C4BDDF;">Milliseconds (ms)</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">◉</div>
+        <div class="stat-label">Slowest Response Time</div>
+        <div class="stat-value" id="slowestResponseTime">--</div>
+        <p style="font-size:11px;color:#C4BDDF;">Milliseconds (ms)</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">↻</div>
+        <div class="stat-label">Total Monitoring Checks</div>
+        <div class="stat-value" id="totalMonitoringChecks">--</div>
+        <p style="font-size:11px;color:#C4BDDF;">Recorded health checks</p>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Service Health</h3>
+                <p>Operational versus unavailable services.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="analyticsServiceChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Incident Analysis</h3>
+                <p>Open and resolved incident distribution.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="analyticsIncidentChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Email Delivery Performance</h3>
+                <p>Successful and failed email simulations.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="analyticsEmailChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Monitoring Response Time</h3>
+                <p>Historical service response-time measurements.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="responseTimeChart"></canvas>
+        </div>
+
+        <p id="responseTimeMessage" style="font-size:12px;color:#C4BDDF;margin-top:10px;">
+            Loading monitoring history...
+        </p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3>Performance Summary</h3>
+            <p>Current system reliability overview.</p>
+        </div>
+        <span class="badge badge-purple">Live Report</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Performance Indicator</th>
+                    <th>Current Result</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><strong>Service Availability</strong></td>
+                    <td id="reportAvailability">--</td>
+                    <td>Percentage of registered services currently operational.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Incident Status</strong></td>
+                    <td id="reportIncidentStatus">--</td>
+                    <td>Number of incidents currently open.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Email Delivery</strong></td>
+                    <td id="reportDelivery">--</td>
+                    <td>Percentage of successful email simulations.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Monitoring Activity</strong></td>
+                    <td id="reportMonitoring">--</td>
+                    <td>Availability of monitoring history data.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

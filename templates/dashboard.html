@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | PulseMail{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">OVERVIEW / CONTROL CENTER</div>
+        <h1>Welcome to PulseMail ✨</h1>
+        <p>Your email service reliability overview, all in one place.</p>
+    </div>
+    <button class="btn" onclick="loadDashboard()">↻ Refresh Dashboard</button>
+</div>
+
+<div class="hero-card">
+    <h2>Your email ecosystem, under control.</h2>
+    <p>
+        Monitor service availability, track incidents, manage alerts
+        and simulate email delivery — all from one intelligent workspace.
+    </p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon icon-purple">✉</div>
+            <span class="badge badge-purple">Services</span>
+        </div>
+        <div class="stat-label">Total Email Services</div>
+        <div class="stat-value" id="totalServices">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon icon-green">✓</div>
+            <span class="badge badge-success">Operational</span>
+        </div>
+        <div class="stat-label">Operational Services</div>
+        <div class="stat-value" id="operationalServices">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon icon-red">⚠</div>
+            <span class="badge badge-danger">Attention</span>
+        </div>
+        <div class="stat-label">Open Incidents</div>
+        <div class="stat-value" id="openIncidents">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <div class="stat-icon icon-orange">➤</div>
+            <span class="badge badge-purple">Email Activity</span>
+        </div>
+        <div class="stat-label">Total Simulations</div>
+        <div class="stat-value" id="totalEmails">--</div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Service Health Distribution</h3>
+                <p>Operational versus down services</p>
+            </div>
+            <span class="badge badge-purple">Live Data</span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="serviceHealthChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Email Delivery Performance</h3>
+                <p>Successful versus failed simulations</p>
+            </div>
+            <span class="badge badge-purple">Live Data</span>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="emailDeliveryChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Incident Overview</h3>
+                <p>Open and resolved incidents</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="incidentChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Recent Incidents</h3>
+                <p>Latest service disruptions</p>
+            </div>
+            <a href="{{ url_for('incidents_page') }}" class="btn btn-secondary">View All</a>
+        </div>
+
+        <div id="recentIncidents">
+            <div class="empty-state">Loading incidents...</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card section-block">
+    <div class="card-header">
+        <div>
+            <h3>Monitored Email Services</h3>
+            <p>Current service availability</p>
+        </div>
+        <a href="{{ url_for('services_page') }}" class="btn btn-secondary">Manage Services →</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service Name</th>
+                    <th>Endpoint</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="servicesTable">
+                <tr>
+                    <td colspan="3">Loading services...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

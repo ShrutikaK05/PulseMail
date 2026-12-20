@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Incidents | PulseMail{% endblock %}
+{% block breadcrumb %}Incidents{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">ISSUE MANAGEMENT</div>
+        <h1>Incident Center ⚠</h1>
+        <p>Track service disruptions, investigate failures and manage recovery.</p>
+    </div>
+    <button class="btn" onclick="loadIncidents()">↻ Refresh Incidents</button>
+</div>
+
+<div class="hero-card">
+    <h2>Stay ahead of every disruption.</h2>
+    <p>Monitor incidents, review their severity and resolution status, and maintain visibility into service reliability.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">⚠</div>
+        <div class="stat-label">Total Incidents</div>
+        <div class="stat-value" id="totalIncidents">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-red">!</div>
+        <div class="stat-label">Open Incidents</div>
+        <div class="stat-value" id="openIncidentsCount">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">✓</div>
+        <div class="stat-label">Resolved Incidents</div>
+        <div class="stat-value" id="resolvedIncidents">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">◎</div>
+        <div class="stat-label">High Severity</div>
+        <div class="stat-value" id="highSeverity">--</div>
+    </div>
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Incident Status Distribution</h3>
+                <p>Open versus resolved incidents.</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="incidentStatusChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Incident Severity</h3>
+                <p>Breakdown by severity level.</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="incidentSeverityChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3>Incident Records</h3>
+            <p>Review and manage all recorded incidents.</p>
+        </div>
+        <span class="badge badge-purple">Incident Register</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Incident</th>
+                    <th>Service</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Started At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="incidentsTable">
+                <tr><td colspan="6">Loading incidents...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/incidents.js') }}"></script>
+{% endblock %}

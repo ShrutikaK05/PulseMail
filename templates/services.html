@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block title %}Email Services | PulseMail{% endblock %}
+{% block breadcrumb %}Email Services{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">SERVICE MANAGEMENT</div>
+        <h1>Email Services ✉</h1>
+        <p>Register, monitor and manage your email service endpoints.</p>
+    </div>
+    <button class="btn" onclick="loadServices()">↻ Refresh Services</button>
+</div>
+
+<div class="hero-card">
+    <h2>Every service. One monitoring workspace.</h2>
+    <p>Keep track of endpoint availability, monitor service health and identify potential disruptions.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">✉</div>
+        <div class="stat-label">Total Services</div>
+        <div class="stat-value" id="serviceTotal">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">✓</div>
+        <div class="stat-label">Operational</div>
+        <div class="stat-value" id="serviceOperational">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-red">⚠</div>
+        <div class="stat-label">Down Services</div>
+        <div class="stat-value" id="serviceDown">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">◎</div>
+        <div class="stat-label">Monitoring Status</div>
+        <div class="stat-value" style="font-size:20px;">Active</div>
+    </div>
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Add New Email Service</h3>
+                <p>Register an endpoint for monitoring.</p>
+            </div>
+            <span class="badge badge-purple">New Service</span>
+        </div>
+
+        <form id="serviceForm">
+            <div class="form-group">
+                <label>Service Name</label>
+                <input class="form-control" type="text" id="serviceName"
+                       placeholder="Example: Outlook" required>
+            </div>
+
+            <div class="form-group">
+                <label>Service Endpoint</label>
+                <input class="form-control" type="url" id="serviceEndpoint"
+                       placeholder="https://example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" id="serviceDescription"
+                          placeholder="Describe this email service"></textarea>
+            </div>
+
+            <button class="btn" type="submit">+ Add Email Service</button>
+            <p id="serviceMessage" style="font-size:12px;margin-top:14px;"></p>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Service Health</h3>
+                <p>Current operational distribution.</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="servicesHealthChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3>Registered Email Services</h3>
+            <p>View and check all configured endpoints.</p>
+        </div>
+        <span class="badge badge-purple">Service Directory</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="servicesList">
+                <tr><td colspan="5">Loading services...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/services.js') }}"></script>
+{% endblock %}

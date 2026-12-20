@@ -1,0 +1,121 @@
+
+{% extends "base.html" %}
+
+{% block title %}Alerts | PulseMail{% endblock %}
+{% block breadcrumb %}Alerts{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">NOTIFICATION CENTER</div>
+        <h1>Alerts & Notifications ♧</h1>
+        <p>Stay informed about service failures, recoveries and monitoring events.</p>
+    </div>
+    <button class="btn" onclick="loadAlerts()">↻ Refresh Alerts</button>
+</div>
+
+<div class="hero-card">
+    <h2>Never miss an important notification.</h2>
+    <p>Access your monitoring alerts in one place. Review unread notifications and track important service events.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon icon-purple">♧</div>
+        <div class="stat-label">Total Alerts</div>
+        <div class="stat-value" id="totalAlerts">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-orange">●</div>
+        <div class="stat-label">Unread Alerts</div>
+        <div class="stat-value" id="unreadAlerts">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-green">✓</div>
+        <div class="stat-label">Read Alerts</div>
+        <div class="stat-value" id="readAlerts">--</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon icon-red">⚠</div>
+        <div class="stat-label">Incident Alerts</div>
+        <div class="stat-value" id="incidentAlerts">--</div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Alert Distribution</h3>
+                <p>Read and unread notification breakdown.</p>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="alertChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h3>Notification Overview</h3>
+                <p>Understand your alert activity.</p>
+            </div>
+        </div>
+
+        <div style="padding:20px 5px;">
+            <div style="margin-bottom:25px;">
+                <div style="font-size:12px;color:#968da8;">Unread notifications</div>
+                <div style="font-size:26px;font-weight:800;margin-top:7px;" id="unreadOverview">--</div>
+            </div>
+
+            <div>
+                <div style="font-size:12px;color:#968da8;">Read notifications</div>
+                <div style="font-size:26px;font-weight:800;margin-top:7px;" id="readOverview">--</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3>All Notifications</h3>
+            <p>Review and manage your monitoring alerts.</p>
+        </div>
+        <span class="badge badge-purple">Alert Register</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert Message</th>
+                    <th>Alert Type</th>
+                    <th>Created At</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="alertsTable">
+                <tr><td colspan="5">Loading alerts...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}Service Details | PulseMail{% endblock %}
+{% block breadcrumb %}Service Details{% endblock %}
+
+{% block head %}
+<style>
+.service-detail-hero {
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(125deg, rgba(91,57,170,.38), rgba(27,112,181,.28));
+    border: 1px solid rgba(166,135,255,.25);
+    margin-bottom: 25px;
+}
+
+.service-detail-hero h1 {
+    font-size: 28px;
+    margin: 12px 0;
+    color: #eee8ff;
+}
+
+.service-detail-hero p {
+    color: #c2b9e6;
+    margin: 5px 0;
+    overflow-wrap: anywhere;
+}
+
+.service-status {
+    display: inline-flex;
+    padding: 7px 13px;
+    border-radius: 30px;
+    background: rgba(66,214,160,.13);
+    color: #55e6ae;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.service-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.service-metric {
+    padding: 22px;
+    border-radius: 17px;
+    background: rgba(87,69,145,.19);
+    border: 1px solid rgba(166,135,255,.17);
+}
+
+.service-metric .metric-icon {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service-metric h3 {
+    color: #bcb0df;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.service-metric .metric-value {
+    color: #eee8ff;
+    font-size: 25px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.service-metric small {
+    display: block;
+    margin-top: 7px;
+    color: #a99dc9;
+    font-size: 11px;
+}
+
+.service-detail-panel {
+    padding: 24px;
+    border-radius: 19px;
+    background: rgba(66,52,112,.18);
+    border: 1px solid rgba(166,135,255,.16);
+    margin-bottom: 23px;
+}
+
+.service-detail-panel h2 {
+    color: #e8e0ff;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.service-chart-area {
+    height: 300px;
+    position: relative;
+}
+
+.service-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.service-history-table th,
+.service-history-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(166,135,255,.13);
+    font-size: 12px;
+}
+
+.service-history-table th {
+    color: #b9a9e8;
+    font-weight: 700;
+}
+
+.service-history-table td {
+    color: #ded7f5;
+}
+
+.check-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.check-success {
+    background: rgba(66,214,160,.13);
+    color: #55e6ae;
+}
+
+.check-failed {
+    background: rgba(255,102,140,.13);
+    color: #ff789e;
+}
+
+.service-table-scroll {
+    overflow-x: auto;
+}
+
+.service-refresh-button {
+    border: 1px solid rgba(164,119,255,.35);
+    color: #e7ddff;
+    background: rgba(130,92,220,.19);
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.service-refresh-button:hover {
+    background: rgba(130,92,220,.35);
+}
+
+.service-empty-state {
+    text-align: center;
+    padding: 35px 15px;
+    color: #bcb0df;
+}
+
+@media(max-width: 900px) {
+    .service-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 520px) {
+    .service-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-detail-hero {
+        padding: 20px;
+    }
+
+    .service-detail-hero h1 {
+        font-size: 23px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="service-detail-hero">
+    <div style="color:#bba6ff;font-size:11px;font-weight:800;letter-spacing:2px;">
+        SERVICE INTELLIGENCE
+    </div>
+
+    <h1 id="detailServiceName">Loading Service...</h1>
+
+    <p id="detailServiceEndpoint">Retrieving service information...</p>
+
+    <div style="margin-top:17px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;">
+        <span class="service-status" id="detailServiceStatus">
+            Checking status...
+        </span>
+
+        <span style="color:#c5b9e7;font-size:12px;">
+            Service ID: {{ service_id }}
+        </span>
+    </div>
+</div>
+
+<div class="service-metric-grid">
+    <div class="service-metric">
+        <div class="metric-icon">◷</div>
+        <h3>Average Response Time</h3>
+        <div class="metric-value" id="detailAverage">--</div>
+        <small>Milliseconds (ms)</small>
+    </div>
+
+    <div class="service-metric">
+        <div class="metric-icon">⚡</div>
+        <h3>Fastest Response Time</h3>
+        <div class="metric-value" id="detailFastest">--</div>
+        <small>Milliseconds (ms)</small>
+    </div>
+
+    <div class="service-metric">
+        <div class="metric-icon">◉</div>
+        <h3>Slowest Response Time</h3>
+        <div class="metric-value" id="detailSlowest">--</div>
+        <small>Milliseconds (ms)</small>
+    </div>
+
+    <div class="service-metric">
+        <div class="metric-icon">↻</div>
+        <h3>Total Health Checks</h3>
+        <div class="metric-value" id="detailTotalChecks">0</div>
+        <small>Recorded monitoring checks</small>
+    </div>
+</div>
+
+<div class="service-detail-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+            <h2>Response Time Performance</h2>
+            <p style="color:#a99dc9;font-size:12px;">
+                Historical response-time measurements for this service.
+            </p>
+        </div>
+
+        <button class="service-refresh-button" onclick="loadServiceDetails()">
+            ↻ Refresh
+        </button>
+    </div>
+
+    <div class="service-chart-area">
+        <canvas id="serviceResponseChart"></canvas>
+    </div>
+
+    <p id="serviceChartMessage" style="color:#a99dc9;font-size:11px;margin-top:10px;">
+        Loading monitoring history...
+    </p>
+</div>
+
+<div class="service-detail-panel">
+    <h2>Monitoring History</h2>
+
+    <p style="color:#a99dc9;font-size:12px;margin-bottom:18px;">
+        Latest health checks, HTTP status codes and response times.
+    </p>
+
+    <div class="service-table-scroll">
+        <table class="service-history-table">
+            <thead>
+                <tr>
+                    <th>Check ID</th>
+                    <th>Checked At</th>
+                    <th>Status</th>
+                    <th>HTTP Code</th>
+                    <th>Response Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="serviceHistoryBody">
+                <tr>
+                    <td colspan="5" class="service-empty-state">
+                        Loading monitoring records...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<div id="serviceDetailsConfig" data-service-id="{{ service_id }}"></div>
+
+<script src="{{ url_for('static', filename='js/service_details.js') }}"></script>
+{% endblock %}
