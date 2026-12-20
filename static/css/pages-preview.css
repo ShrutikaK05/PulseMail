@@ -1,0 +1,21 @@
+.pages-preview-banner {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 187, 105, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 187, 105, 0.1);
+    color: #ffe0b5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.preview-placeholder {
+    display: flex;
+    min-height: 120px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #c4bddf;
+    font-size: 13px;
+    text-align: center;
+}
