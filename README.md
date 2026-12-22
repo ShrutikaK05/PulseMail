@@ -2,7 +2,7 @@
 
 PulseMail is a Python Flask-based web application designed to monitor email service availability, track service incidents, generate alerts, simulate email delivery outcomes, and visualize reliability metrics through an interactive dashboard.
 
-The project demonstrates backend development, REST API integration, automated monitoring, database management, and frontend visualization.
+The project demonstrates practical backend development, REST API integration, automated monitoring, database management, and frontend visualization.
 
 ## Features
 
@@ -30,12 +30,12 @@ The project demonstrates backend development, REST API integration, automated mo
 
 ## Project Architecture
 
-1. The Flask application handles incoming requests.
-2. REST API routes manage services, monitoring checks, incidents, and alerts.
-3. The monitoring service checks configured public endpoints.
-4. APScheduler runs automated monitoring checks at scheduled intervals.
-5. SQLAlchemy manages application data.
-6. JavaScript and Chart.js display monitoring results and analytics.
+1. **Application Layer:** Flask handles incoming HTTP requests and application logic.
+2. **API Layer:** REST API routes manage services, monitoring checks, incidents, and alerts.
+3. **Monitoring Layer:** Checks configured public service endpoints and records availability and response times.
+4. **Scheduler:** APScheduler runs automated monitoring checks at scheduled intervals.
+5. **Database Layer:** SQLAlchemy manages application data and database operations.
+6. **Frontend Layer:** HTML, CSS, JavaScript, and Chart.js display monitoring information and analytics.
 
 ## Project Structure
 
@@ -59,6 +59,13 @@ PulseMail/
 ```
 
 ## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or later
+- pip
+- Git
+- PostgreSQL, if using PostgreSQL as the configured database
 
 ### 1. Clone the repository
 
@@ -89,7 +96,7 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root and configure the database connection and other required settings according to the application configuration.
 
-**Important:** Do not upload `.env` or any credentials to GitHub.
+**Important:** Do not upload `.env`, database credentials, or other sensitive information to GitHub.
 
 ### 5. Run the application
 
@@ -103,11 +110,12 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
-## Monitoring Scope
+## Monitoring Scope and Privacy
 
-PulseMail monitors configured public service endpoints. It does not connect to personal Outlook accounts, access inbox contents, or require email account credentials.
-
-Email simulations are synthetic demonstrations and do not send actual emails.
+- PulseMail monitors configured public service endpoints.
+- It does not connect to personal Outlook accounts or access inbox contents.
+- It does not require personal email account credentials.
+- Email simulations are synthetic demonstrations and do not send actual emails.
 
 ## Future Enhancements
 
@@ -121,9 +129,9 @@ Email simulations are synthetic demonstrations and do not send actual emails.
 
 **Shrutika Khedekar**
 
-- GitHub: [ShrutikaK05](https://github.com/ShrutikaK05)
-- LinkedIn: [Shrutika Khedekar](https://www.linkedin.com/in/shrutika-k-0aa51b228/)
+- **GitHub:** [ShrutikaK05](https://github.com/ShrutikaK05)
+- **LinkedIn:** [Shrutika Khedekar](https://www.linkedin.com/in/shrutika-k-0aa51b228/)
 
 ---
 
-*PulseMail is a software development project built to demonstrate practical Python, Flask, API development, database management, and service monitoring concepts.*
+*PulseMail is a software development project built to demonstrate practical Python, Flask, REST API development, database management, automated monitoring, and service reliability concepts.*
