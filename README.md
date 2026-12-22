@@ -71,7 +71,7 @@ cd PulseMail
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the virtual environment on Windows:
 
 ```powershell
 .venv\Scripts\Activate
@@ -87,7 +87,7 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root and configure the database connection and other required settings according to the application configuration.
 
-Do not upload `.env` or any credentials to GitHub.
+**Important:** Do not upload `.env` or any credentials to GitHub.
 
 ### 5. Run the application
 
@@ -95,7 +95,7 @@ Do not upload `.env` or any credentials to GitHub.
 python app.py
 ```
 
-Open your browser at:
+Open your browser and visit:
 
 ```text
 http://127.0.0.1:5000
