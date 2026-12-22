@@ -39,8 +39,6 @@ The project demonstrates backend development, REST API integration, automated mo
 
 ## Project Structure
 
-## Project Structure
-
 ```text
 PulseMail/
 ├── .github/
