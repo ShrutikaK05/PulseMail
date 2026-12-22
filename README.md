@@ -39,16 +39,20 @@ The project demonstrates backend development, REST API integration, automated mo
 
 ## Project Structure
 
+## Project Structure
+
 ```text
 PulseMail/
+├── .github/
+│   └── workflows/
 ├── routes/
 ├── services/
 ├── static/
 │   ├── css/
 │   └── js/
 ├── templates/
-├── tests/
 ├── app.py
+├── build_pages.py
 ├── config.py
 ├── extensions.py
 ├── models.py
