@@ -54,6 +54,40 @@ function getStatusBadge(status) {
     return `<span class="badge badge-warning">${escapeHTML(status || 'Unknown')}</span>`;
 }
 
+// CONVERT TECHNICAL ERRORS INTO USER-FRIENDLY MESSAGES
+function getFriendlyIncidentDescription(description) {
+    const error = String(description || '').toLowerCase();
+
+    if (
+        error.includes('name resolution') ||
+        error.includes('failed to resolve') ||
+        error.includes('getaddrinfo')
+    ) {
+        return 'Unable to reach the monitored endpoint. Its hostname could not be resolved.';
+    }
+
+    if (
+        error.includes('timeout') ||
+        error.includes('timed out')
+    ) {
+        return 'The monitored endpoint did not respond within the allowed time.';
+    }
+
+    if (
+        error.includes('connection refused') ||
+        error.includes('connectionerror') ||
+        error.includes('max retries exceeded')
+    ) {
+        return 'Unable to establish a connection with the monitored endpoint.';
+    }
+
+    if (!description) {
+        return 'The monitored service experienced an availability issue.';
+    }
+
+    return 'A monitoring issue was detected. Check the incident record for technical details.';
+}
+
 // COMMON CHART OPTIONS
 function getChartDefaults() {
     return {
@@ -291,7 +325,7 @@ function updateRecentIncidents(incidentList) {
 
     if (!container) return;
 
-    if (incidentList.length === 0) {
+    if (!Array.isArray(incidentList) || incidentList.length === 0) {
         container.innerHTML = `
             <div class="empty-state">
                 <div style="font-size:26px;margin-bottom:10px;">✨</div>
@@ -318,6 +352,7 @@ function updateRecentIncidents(incidentList) {
                 <strong style="font-size:12px;color:#eeeaff;">
                     ${escapeHTML(item.title || 'Service Incident')}
                 </strong>
+
                 ${getStatusBadge(item.status)}
             </div>
 
@@ -325,8 +360,11 @@ function updateRecentIncidents(incidentList) {
                 font-size:11px;
                 color:#aaa1cb;
                 margin-top:6px;
+                line-height:1.6;
             ">
-                ${escapeHTML(item.description || 'No description available')}
+                ${escapeHTML(
+                    getFriendlyIncidentDescription(item.description)
+                )}
             </p>
         </div>
     `).join('');
@@ -338,7 +376,7 @@ function updateServicesTable(services) {
 
     if (!table) return;
 
-    if (services.length === 0) {
+    if (!Array.isArray(services) || services.length === 0) {
         table.innerHTML = `
             <tr>
                 <td colspan="3">No email services added yet.</td>

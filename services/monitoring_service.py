@@ -1,6 +1,8 @@
+
 import time
 import requests
 
+from config import Config
 from extensions import db
 from models import (
     EmailService,
@@ -19,16 +21,16 @@ def check_service(service_id):
     if not service:
         return {"error": "Email service not found."}, 404
 
-    start_time = time.time()
+    start_time = time.monotonic()
 
     try:
         response = requests.get(
             service.endpoint,
-            timeout=10
+            timeout=Config.REQUEST_TIMEOUT
         )
 
         response_time = round(
-            (time.time() - start_time) * 1000, 2
+            (time.monotonic() - start_time) * 1000, 2
         )
 
         is_available = response.status_code < 500
@@ -44,7 +46,7 @@ def check_service(service_id):
     except requests.RequestException as error:
 
         response_time = round(
-            (time.time() - start_time) * 1000, 2
+            (time.monotonic() - start_time) * 1000, 2
         )
 
         is_available = False
@@ -124,4 +126,3 @@ def check_service(service_id):
         "is_available": is_available,
         "error": error_message
     }, 200
-    

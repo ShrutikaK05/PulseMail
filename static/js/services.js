@@ -55,7 +55,6 @@ async function loadServices() {
             table.innerHTML =
                 '<tr><td colspan="5">No services registered yet.</td></tr>';
         } else {
-
             table.innerHTML = services.map(service => `
                 <tr>
                     <td>
@@ -83,6 +82,12 @@ async function loadServices() {
                                 View Details →
                             </button>
 
+                            <button
+                                class="btn btn-danger"
+                                onclick="deleteService(${Number(service.id)}, '${escapeHTML(service.name).replace(/'/g, '&#039;')}')">
+                                Delete
+                            </button>
+
                         </div>
                     </td>
                 </tr>
@@ -102,6 +107,43 @@ async function loadServices() {
 // OPEN INDIVIDUAL SERVICE DETAILS PAGE
 function viewServiceDetails(serviceId) {
     window.location.href = `/services/${serviceId}/details`;
+}
+
+// DELETE A SERVICE
+async function deleteService(serviceId, serviceName) {
+
+    // Protect the main Outlook monitoring service.
+    if (String(serviceName).toLowerCase() === 'outlook') {
+        alert('Outlook monitoring is protected and cannot be deleted from this page.');
+        return;
+    }
+
+    const confirmed = confirm(
+        `Are you sure you want to delete "${serviceName}"?\n\n` +
+        'Its related monitoring history, incidents and alerts may also be deleted.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch(`/api/services/${serviceId}`, {
+            method: 'DELETE'
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || 'Unable to delete service.');
+        }
+
+        alert(result.message || 'Service deleted successfully!');
+
+        await loadServices();
+
+    } catch (error) {
+        console.error('Service deletion error:', error);
+        alert(error.message);
+    }
 }
 
 function updateServicesChart(operational, down) {

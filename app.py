@@ -1,5 +1,4 @@
 
-import os
 from flask import Flask, jsonify, render_template
 
 from config import Config
@@ -83,15 +82,17 @@ def create_app():
     return app
 
 
+# Create Flask application
 app = create_app()
+
+# Start scheduler when application is imported.
+# Render must use one Gunicorn worker to avoid duplicate schedulers.
+start_monitoring_scheduler(app)
 
 
 if __name__ == "__main__":
 
-    # Start automatic monitoring scheduler once
-    start_monitoring_scheduler(app)
-
-    # Disable Flask reloader to prevent duplicate schedulers
+    # Local development
     app.run(
         debug=True,
         use_reloader=False
